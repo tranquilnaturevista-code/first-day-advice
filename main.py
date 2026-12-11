@@ -49,6 +49,12 @@ def problems_with(line: str) -> list[str]:
         found.append("line must not contain control characters")
     if any(unicodedata.category(ch) == "Cf" for ch in line):
         found.append("line must not contain invisible format characters")
+    if not line.isascii():
+        # Keep character count and byte count identical, so the
+        # 140-character gate cannot be miscounted either way.
+        found.append("line must be plain ASCII")
+    if "  " in line:
+        found.append("line must not contain double spaces")
     return found
 
 
